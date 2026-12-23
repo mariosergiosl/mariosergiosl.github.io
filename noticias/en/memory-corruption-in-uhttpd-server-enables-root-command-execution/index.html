@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory corruption in uhttpd server enables root command execution</title>
+<meta name="description" content="The GHSA-788h-w5m4-j5xv vulnerability in the uhttpd-mod-ubus module allows attackers to execute commands with superuser privileges without prior...">
+<link rel="canonical" href="https://mariosergiosl.github.io/noticias/en/memory-corruption-in-uhttpd-server-enables-root-command-execution/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Memory corruption in uhttpd server enables root command execution">
+<meta property="og:description" content="The GHSA-788h-w5m4-j5xv vulnerability in the uhttpd-mod-ubus module allows attackers to execute commands with superuser privileges without prior...">
+<meta property="og:url" content="https://mariosergiosl.github.io/noticias/en/memory-corruption-in-uhttpd-server-enables-root-command-execution/">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23T13:22:51Z">
+<meta property="article:modified_time" content="2026-12-23T13:22:51Z">
+<meta name="twitter:card" content="summary">
+<meta property="article:tag" content="OpenWrt">
+<meta property="article:tag" content="CyberSecurity">
+<meta property="article:tag" content="EmbeddedSystems">
+<meta property="article:tag" content="InfoSec">
+<link rel="alternate" hreflang="en-US" href="https://mariosergiosl.github.io/noticias/en/memory-corruption-in-uhttpd-server-enables-root-command-execution/">
+<link rel="alternate" hreflang="pt-BR" href="https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Memory corruption in uhttpd server enables root command execution", "description": "The GHSA-788h-w5m4-j5xv vulnerability in the uhttpd-mod-ubus module allows attackers to execute commands with superuser privileges without prior...", "inLanguage": "en-US", "datePublished": "2026-12-23T13:22:51Z", "dateModified": "2026-12-23T13:22:51Z", "url": "https://mariosergiosl.github.io/noticias/en/memory-corruption-in-uhttpd-server-enables-root-command-execution/", "mainEntityOfPage": "https://mariosergiosl.github.io/noticias/en/memory-corruption-in-uhttpd-server-enables-root-command-execution/", "author": {"@type": "Person", "name": "Mario Luz", "sameAs": ["https://www.linkedin.com/in/mariosergiosl/", "https://github.com/mariosergiosl", "https://bsky.app/profile/mariosergiosl.bsky.social"]}, "keywords": ["OpenWrt", "CyberSecurity", "EmbeddedSystems", "InfoSec"], "citation": ["https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"]}</script>
+<style>:root{--bg:#0a0a0a;--sup:#111111;--sup2:#161616;--borda:#262626;--borda-foco:#3b82f6;--texto:#d4d4d4;--forte:#f5f5f5;--fraco:#8a8a8a;--destaque:#3b82f6;--destaque2:#60a5fa;--verde:#22c55e;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--texto);overflow-wrap:break-word;font:16px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}a{color:var(--destaque2);text-decoration:none}a:hover{color:#fff;text-decoration:underline}h1,h2,h3{color:var(--forte);line-height:1.25;letter-spacing:-.015em}.capa{max-width:70rem;margin:0 auto;padding:1.5rem 1rem 3rem}.leitura{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 3rem}.topo{background:var(--sup);border:1px solid var(--borda);border-radius:6px;padding:1.25rem 1.5rem;margin-bottom:1.25rem}.topo h1{margin:0;font-size:1.9rem}.sub{margin:.3rem 0 0;color:var(--fraco);font-family:var(--mono);font-size:.82rem;letter-spacing:.03em}.atalhos{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}.atalhos a{font-family:var(--mono);font-size:.78rem;padding:.35rem .7rem;border:1px solid var(--borda);border-radius:4px;color:var(--texto)}.atalhos a:hover{border-color:var(--destaque);color:var(--forte);text-decoration:none}.grade{display:grid;gap:1.25rem}@media(min-width:60rem){.grade{grid-template-columns:minmax(0,1fr) 20rem;align-items:start}}.secao,.caixa h2{font-family:var(--mono);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--forte);border-bottom:1px solid var(--borda);padding-bottom:.5rem;margin:0 0 .8rem}.cartao{background:var(--sup);border:1px solid var(--borda);border-radius:6px;padding:1.1rem 1.3rem;margin-bottom:1rem;transition:border-color .15s}.cartao:hover{border-color:#363636}.cartao h3{margin:.45rem 0;font-size:1.2rem}.cartao h3 a{color:var(--forte)}.cartao h3 a:hover{color:var(--destaque2)}.cartao p{margin:0}.resumo{font-size:.95rem}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.75rem;color:var(--fraco)}time{white-space:nowrap}.selo{color:var(--verde);background:var(--sup2);border:1px solid var(--borda);border-radius:4px;padding:0 .45rem;letter-spacing:.06em}.caixa{background:var(--sup);border:1px solid var(--borda);border-radius:6px;padding:1rem;margin-bottom:1rem}.caixa p{margin:0 0 .6rem;font-size:.92rem}.lista{list-style:none;padding:0;margin:0}.lista li{padding:.3rem 0;border-bottom:1px solid #1a1a1a;font-size:.9rem}.lista li:last-child{border:0}.caixas{display:grid;gap:1rem;margin-top:2.5rem}.caixas .caixa{margin:0}@media(min-width:40rem){.caixas{grid-template-columns:repeat(2,minmax(0,1fr))}}.leitura>nav{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.8rem}article h1{font-size:2rem;margin:1.2rem 0 .3rem}.assinatura{font-family:var(--mono);font-size:.8rem;color:var(--fraco)}footer{margin-top:2rem;border-top:1px solid var(--borda);padding-top:.5rem;font-size:.92rem;color:var(--fraco)}.newsletter{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;padding:1rem;border:1px solid var(--borda);border-radius:6px;background:var(--sup)}.newsletter label{flex:1 0 100%;font-size:.92rem}.newsletter input{flex:1 1 10rem;min-width:0}.newsletter input,.newsletter button{font:inherit;font-size:.92rem;padding:.45rem .7rem;border-radius:4px;border:1px solid var(--borda);background:var(--bg);color:var(--forte)}.newsletter input:focus{outline:2px solid var(--borda-foco);outline-offset:1px}.newsletter button{background:var(--destaque);border-color:var(--destaque);color:#fff;cursor:pointer;font-weight:600}.newsletter button:hover{background:var(--destaque2)}.caixa .newsletter{margin:0;padding:0;border:0;background:none}.caixa .newsletter label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</head>
+<body>
+<main class="leitura">
+<nav>
+<a href="https://mariosergiosl.github.io/">← All articles</a>
+<span lang="pt-BR"><a href="https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/">Português</a></span>
+</nav>
+<article>
+<h1>Memory corruption in uhttpd server enables root command execution</h1>
+<p class="assinatura">Mario Luz, <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>The GHSA-788h-w5m4-j5xv vulnerability in the uhttpd-mod-ubus module allows attackers to execute commands with superuser privileges without prior authentication. Processing errors in the /ubus endpoint occur when the server fails to manage response sizes containing repeated paths, resulting in memory corruption via out-of-bounds writes 🛡️</p>
+<p>Affected code dates back to 2013, meaning all OpenWrt versions utilizing the mentioned module are exposed. Exploitation mechanisms depend on the heap layout of the specific build, yet the error architecture suggests that different processors and distributions may be vulnerable 🖥️</p>
+<p>Unauthenticated access to the router web interface via local networks or firewall-permitted networks enables total device compromise. Impact ranges from service disruption through Denial of Service (DoS) to arbitrary code execution, as demonstrated in armv8 architecture builds ⚠️</p>
+<p>Update the uhttpd package to version 2026.11.05~93b05e0b or higher to apply the necessary size limit checks and nested path controls 🔧</p>
+<p>Original report by The Hacker News published on thehackernews.com on December 22, 2026. Accessed on December 23, 2026. 🤖</p>
+<footer><p>Source: <a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" rel="noopener">https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html</a></p></footer>
+</article>
+<aside class="caixas">
+<section class="caixa" id="newsletter">
+<h2>Newsletter</h2>
+<p>The stories of this site, by e-mail.</p>
+<form class="newsletter" action="https://buttondown.com/api/emails/embed-subscribe/mario.luz" method="post">
+<label for="newsletter-email">Get the stories by e-mail</label>
+<input type="email" name="email" id="newsletter-email" required autocomplete="email" placeholder="you@example.com">
+<button type="submit">Subscribe</button>
+</form>
+</section>
+<section class="caixa">
+<h2>Sys-Inspector</h2>
+<p>Linux inspection, security and digital forensics with eBPF.</p>
+<ul class="lista"><li><a href="https://mariosergiosl.github.io/sys-inspector/">Project page</a></li><li><a href="https://github.com/mariosergiosl/sys-inspector">GitHub</a></li></ul>
+</section>
+<section class="caixa">
+<h2>The Paradox of Infinite Choice</h2>
+<p>Book on hyperconnectivity, decision fatigue and focus.</p>
+<ul class="lista"><li><a href="https://www.nordico.club/p/book-paradox-of-infinite-choice.html">About the book</a></li></ul>
+</section>
+<section class="caixa">
+<h2>Nórdico Club and profiles</h2>
+<p>Technology and travel blog, and the profiles of the author.</p>
+<ul class="lista"><li><a href="https://www.nordico.club/">Nórdico Club</a></li><li><a href="https://www.linkedin.com/in/mariosergiosl/">LinkedIn</a></li><li><a href="https://bsky.app/profile/mariosergiosl.bsky.social">Bluesky</a></li><li><a href="https://github.com/mariosergiosl">GitHub</a></li></ul>
+</section>
+</aside>
+</main>
+</body>
+</html>
