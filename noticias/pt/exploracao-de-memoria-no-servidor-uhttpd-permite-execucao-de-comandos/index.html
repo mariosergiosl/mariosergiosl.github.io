@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploração de memória no servidor uhttpd permite execução de comandos como root</title>
+<meta name="description" content="A vulnerabilidade GHSA-788h-w5m4-j5xv no módulo uhttpd-mod-ubus permite que atacantes executem comandos com privilégios de superusuário sem autenticação...">
+<link rel="canonical" href="https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exploração de memória no servidor uhttpd permite execução de comandos como root">
+<meta property="og:description" content="A vulnerabilidade GHSA-788h-w5m4-j5xv no módulo uhttpd-mod-ubus permite que atacantes executem comandos com privilégios de superusuário sem autenticação...">
+<meta property="og:url" content="https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/">
+<meta property="og:locale" content="pt_BR">
+<meta property="article:published_time" content="2026-12-23T10:57:24Z">
+<meta property="article:modified_time" content="2026-12-23T10:57:24Z">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Explora\u00e7\u00e3o de mem\u00f3ria no servidor uhttpd permite execu\u00e7\u00e3o de comandos como root", "description": "A vulnerabilidade GHSA-788h-w5m4-j5xv no m\u00f3dulo uhttpd-mod-ubus permite que atacantes executem comandos com privil\u00e9gios de superusu\u00e1rio sem autentica\u00e7\u00e3o...", "inLanguage": "pt-BR", "datePublished": "2026-12-23T10:57:24Z", "dateModified": "2026-12-23T10:57:24Z", "url": "https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/", "mainEntityOfPage": "https://mariosergiosl.github.io/noticias/pt/exploracao-de-memoria-no-servidor-uhttpd-permite-execucao-de-comandos/", "author": {"@type": "Person", "name": "Mario Luz", "sameAs": ["https://www.linkedin.com/in/mariosergiosl/", "https://github.com/mariosergiosl", "https://bsky.app/profile/mariosergiosl.bsky.social"]}, "citation": ["https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"]}</script>
+<style>body{max-width:42rem;margin:2rem auto;padding:0 1rem;font:1.05rem/1.6 system-ui,sans-serif;color:#1b1f24;background:#fff}h1{line-height:1.25}a{color:#0550ae}footer{margin-top:2rem;border-top:1px solid #d0d7de;font-size:.95rem}.lista{padding:0;list-style:none}.lista li{margin:.4rem 0}nav{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}time{white-space:nowrap}@media(prefers-color-scheme:dark){body{color:#e6edf3;background:#0d1117}a{color:#79c0ff}}</style>
+</head>
+<body>
+<main>
+<nav>
+<a href="https://mariosergiosl.github.io/">← Todas as matérias</a>
+
+</nav>
+<article>
+<h1>Exploração de memória no servidor uhttpd permite execução de comandos como root</h1>
+<p>Mario Luz, <time datetime="2026-12-23">23/12/2026</time></p>
+<p>A vulnerabilidade GHSA-788h-w5m4-j5xv no módulo uhttpd-mod-ubus permite que atacantes executem comandos com privilégios de superusuário sem autenticação prévia. O erro reside no processamento de requisições no endpoint /ubus, onde o servidor falha ao gerenciar o tamanho de respostas que contêm caminhos repetidos, resultando em corrupção de memória por escrita fora do buffer. 🛡️</p>
+<p>O código afetado remonta a 2013, o que significa que todas as versões do OpenWrt que utilizam o módulo mencionado estão expostas. O mecanismo de exploração depende do layout de heap da build específica, mas a arquitetura do erro sugere que diferentes processadores e distribuições podem ser vulneráveis. 🖥️</p>
+<p>Acesso não autenticado à interface web do roteador via rede local ou redes permitidas pelo firewall possibilita o comprometimento total do dispositivo. O impacto varia desde a interrupção de serviços por negação de serviço (DoS) até a execução arbitrária de código, conforme demonstrado em builds para a arquitetura armv8. ⚠️</p>
+<p>Atualize o pacote uhttpd para a versão 2026.11.05~93b05e0b ou superior para aplicar as verificações de limite de tamanho e o controle de caminhos aninhados necessários para a mitigação. 🔧</p>
+<p>Reportagem original escrita por The Hacker News e publicada no thehackernews.com em 22/12/2026. Visitado em 23/12/2026 as 07h32. 🤖</p>
+<footer><p>Fonte: <a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" rel="noopener">https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html</a></p></footer>
+</article>
+<footer>
+<p>Mais do autor</p>
+<ul class="lista">
+<li><a href="https://www.nordico.club/">Nórdico Club</a>: blog de tecnologia e viagens</li>
+<li><a href="https://www.nordico.club/p/sys-inspector.html">Sys-Inspector</a>: inspeção, segurança e forense digital para Linux, com eBPF</li>
+<li><a href="https://www.nordico.club/p/livro-o-paradoxo-da-escolha-infinita.html">O Paradoxo da Escolha Infinita</a>: livro sobre hiperconectividade, fadiga de decisão e foco</li>
+<li><a href="https://buttondown.com/mario.luz">Newsletter</a>: as matérias por e-mail</li>
+<li><a href="https://www.linkedin.com/in/mariosergiosl/">LinkedIn</a>: perfil profissional</li>
+<li><a href="https://bsky.app/profile/mariosergiosl.bsky.social">Bluesky</a>: as matérias em posts curtos</li>
+</ul>
+</footer>
+</main>
+</body>
+</html>
